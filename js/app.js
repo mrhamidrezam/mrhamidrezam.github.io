@@ -63,6 +63,7 @@ let lang = 'fa';
 let theme = 'light';
 let activeFilter = 'all';
 let repos = [...INITIAL_REPOS];
+let syncStateKey = '';
 
 try {
   const savedLang = localStorage.getItem('hm_hub_lang');
@@ -109,9 +110,17 @@ function applyLocaleAndTheme() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
   document.documentElement.dataset.theme = theme;
+  document.title = lang === 'fa'
+    ? 'حمیدرضا مقدم — فهرست ابزارها و پروژه‌های متن‌باز'
+    : 'Hamidreza Moghaddam — Open-Source Tools Directory';
   el('btnLang').textContent = lang === 'fa' ? 'EN' : 'FA';
-  el('iconMoon').hidden = theme === 'dark';
-  el('iconSun').hidden = theme !== 'dark';
+  if (theme === 'dark') {
+    el('iconMoon').setAttribute('hidden', '');
+    el('iconSun').removeAttribute('hidden');
+  } else {
+    el('iconSun').setAttribute('hidden', '');
+    el('iconMoon').removeAttribute('hidden');
+  }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#121210' : '#FAF9F6');
 
@@ -121,6 +130,7 @@ function applyLocaleAndTheme() {
   document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
     node.setAttribute('placeholder', t(node.dataset.i18nPlaceholder));
   });
+  if (syncStateKey) el('syncStatus').textContent = t(syncStateKey);
 }
 
 function renderStats() {
@@ -227,7 +237,8 @@ async function syncFromGitHub() {
         renderStats();
         renderFeatured();
         renderRepoGrid();
-        el('syncStatus').textContent = t('syncedLive');
+        syncStateKey = 'syncedLive';
+        el('syncStatus').textContent = t(syncStateKey);
         return;
       }
     }
@@ -265,10 +276,12 @@ async function syncFromGitHub() {
       renderStats();
       renderFeatured();
       renderRepoGrid();
-      el('syncStatus').textContent = t('syncedLive');
+      syncStateKey = 'syncedLive';
+      el('syncStatus').textContent = t(syncStateKey);
     }
   } catch {
-    el('syncStatus').textContent = t('snapshotMode');
+    syncStateKey = 'snapshotMode';
+    el('syncStatus').textContent = t(syncStateKey);
   }
 }
 
@@ -290,7 +303,11 @@ el('filterTabs').addEventListener('click', (ev) => {
   const btn = ev.target.closest('[data-filter]');
   if (!btn) return;
   activeFilter = btn.dataset.filter;
-  document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.filter-btn').forEach((b) => {
+    const isAct = b === btn;
+    b.classList.toggle('active', isAct);
+    b.setAttribute('aria-selected', String(isAct));
+  });
   renderRepoGrid();
 });
 
