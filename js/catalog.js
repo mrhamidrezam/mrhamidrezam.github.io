@@ -1,6 +1,16 @@
-export const FLAGSHIP_NAMES = ['avanevis', 'chatdock', 'pinggrid', 'srcvault', 'roozgrid', 'parsfin'];
+export const FLAGSHIP_NAMES = ['chatdock', 'avanevis', 'baleRobot', 'irwho', 'pinggrid', 'srcvault'];
 
 export const FLAGSHIP_META = {
+  chatdock: {
+    labelFa: 'ChatDock',
+    labelEn: 'ChatDock',
+    tagFa: 'استودیو AI',
+    tagEn: 'BYOK AI Studio',
+    descFa: 'میزکار محلی AI برای چت، تصویر، ویدیو و صدا با AvalAI، GapGPT، OpenAI، Gemini، Ollama و Base URL دلخواه.',
+    descEn: 'Local-first BYOK workbench for chat, image, video, TTS & STT across any OpenAI-compatible or Anthropic provider.',
+    demo: 'https://mrhamidrezam.github.io/chatdock/',
+    persian: true
+  },
   avanevis: {
     labelFa: 'آوانویس',
     labelEn: 'Avanevis',
@@ -11,14 +21,25 @@ export const FLAGSHIP_META = {
     demo: 'https://mrhamidrezam.github.io/avanevis/',
     persian: true
   },
-  chatdock: {
-    labelFa: 'ChatDock',
-    labelEn: 'ChatDock',
-    tagFa: 'استودیو AI',
-    tagEn: 'BYOK AI Studio',
-    descFa: 'میزکار محلی AI برای چت، تصویر، ویدیو و صدا با AvalAI، GapGPT، OpenAI، Gemini، Ollama و Base URL دلخواه.',
-    descEn: 'Local-first BYOK workbench for chat, image, video, TTS & STT across any OpenAI-compatible or Anthropic provider.',
-    demo: 'https://mrhamidrezam.github.io/chatdock/',
+  baleRobot: {
+    labelFa: 'baleRobot',
+    labelEn: 'baleRobot',
+    tagFa: 'پایتون · ربات بله',
+    tagEn: 'Python · Bale Bot SDK',
+    descFa: 'کتابخانه کامل و تایپ‌شده پایتون برای API بازو (ربات‌ساز پیام‌رسان بله) — همزمان و ناهمگام با پوشش ۱۰۰٪ مستندات رسمی.',
+    descEn: 'Complete typed Python SDK for the Bale Bot API (Bazoo) — async & sync clients with 100% official docs coverage.',
+    demo: 'https://mrhamidrezam.github.io/baleRobot/',
+    pypi: 'https://pypi.org/project/baleRobot/',
+    persian: true
+  },
+  irwho: {
+    labelFa: 'irwho',
+    labelEn: 'irwho',
+    tagFa: 'پایتون · دامنه .ir',
+    tagEn: 'Python · .ir WHOIS',
+    descFa: 'ابزار بدون وابستگی بررسی آزاد بودن دامنه‌های .ir به‌صورت گروهی، راستی‌آزمایی DNS، کش قابل ادامه و پیشنهاد نام برند.',
+    descEn: 'Zero-dependency .ir domain WHOIS toolkit: bulk threaded scanner, DNS cross-check, resumable cache & brandable name generator.',
+    pypi: 'https://pypi.org/project/irwho/',
     persian: true
   },
   pinggrid: {
@@ -42,25 +63,6 @@ export const FLAGSHIP_META = {
     demo: 'https://mrhamidrezam.github.io/srcvault/',
     pypi: 'https://pypi.org/project/srcvault/',
     persian: false
-  },
-  roozgrid: {
-    labelFa: 'RoozGrid',
-    labelEn: 'RoozGrid',
-    tagFa: 'وب · شمسی',
-    tagEn: 'Web · Jalali',
-    descFa: 'تقویم شمسی، تعطیلات ایران، محاسبه روزهای کاری، ساعات موظفی و تبدیل Timestamp کاملاً سمت کاربر.',
-    descEn: 'Zero-dependency client-side Jalali (Shamsi) calendar, Iranian holidays, business-days & timestamp studio.',
-    demo: 'https://mrhamidrezam.github.io/roozgrid/',
-    persian: true
-  },
-  parsfin: {
-    labelFa: 'ParsFin',
-    labelEn: 'ParsFin',
-    tagFa: 'PHP 8.4+ · فین‌تک',
-    tagEn: 'PHP 8.4+ · Fintech',
-    descFa: 'کیت بانکی ایران برای PHP 8.4+: ساخت و اعتبارسنجی شبا، کارت شتاب، کد ملی/شناسه ملی، ریال/تومان به حروف.',
-    descEn: 'Zero-dependency Iranian fintech & identity toolkit for PHP 8.4+: Sheba/IBAN, Shetab BIN/Luhn, National ID & Rial/Toman.',
-    persian: true
   }
 };
 
@@ -88,7 +90,7 @@ export const INITIAL_REPOS = [
   },
   {
     "name": "chatdock",
-    "description": "ChatDock — Private, local-first BYOK AI workbench in the browser: pick any provider (AvalAI, OpenAI, Gemini, Claude, OpenRouter, Groq, DeepSeek, Ollama) or custom Base URL with streaming, vision, thinking blocks & RTL/Persian UX.",
+    "description": "Private, local-first BYOK AI studio in the browser — Chat, Image, Video & Audio for AvalAI, GapGPT, OpenAI, Gemini, Claude, Ollama & custom Base URL.",
     "language": "JavaScript",
     "homepage": "https://mrhamidrezam.github.io/chatdock/",
     "stars": 0,
@@ -659,11 +661,18 @@ export const INITIAL_REPOS = [
   },
   {
     "name": "irwho",
-    "description": "",
+    "description": "Zero-dependency .ir domain WHOIS toolkit for Python: bulk threaded availability scanner, DNS cross-check, resumable cache & brandable name generator.",
     "language": "Python",
     "homepage": "",
     "stars": 1,
-    "topics": [],
+    "topics": [
+      "domain-availability",
+      "ir",
+      "irnic",
+      "python",
+      "whois",
+      "zero-dependency"
+    ],
     "pushedAt": "2026-10-18T15:40:22Z"
   },
   {

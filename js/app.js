@@ -160,7 +160,7 @@ function renderFeatured() {
       links.push(`<a class="btn-chip primary" href="${esc(meta.demo)}" target="_blank" rel="noopener">${esc(primaryLabel)}</a>`);
     }
     if (meta.pypi) {
-      links.push(`<a class="btn-chip" href="${esc(meta.pypi)}" target="_blank" rel="noopener">${esc(t('pypi'))}</a>`);
+      links.push(`<a class="btn-chip${!meta.demo ? ' primary' : ''}" href="${esc(meta.pypi)}" target="_blank" rel="noopener">${esc(t('pypi'))}</a>`);
     }
     links.push(`<a class="btn-chip" href="${esc(ghUrl)}" target="_blank" rel="noopener">${esc(t('repo'))}</a>`);
 
