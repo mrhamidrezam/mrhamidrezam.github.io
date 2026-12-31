@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حمیدرضا مقدم — فهرست ابزارها و پروژه‌های متن‌باز</title>
+  <meta name="description" content="Central directory of open-source Python packages, PHP 8.4+ libraries, and private in-browser web tools built by Hamidreza Moghaddam Kohi (mrhamidrezam)." />
+  <meta name="theme-color" content="#FAF9F6" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hamidreza Moghaddam — Open-Source Tools &amp; Local AI Directory" />
+  <meta property="og:description" content="Zero-dependency packages for Python 3.12+ (PyPI), PHP 8.4+, and private in-browser web tools including Avanevis, ChatDock, PingGrid, SrcVault, RoozGrid, and ParsFin." />
+  <meta property="og:url" content="https://mrhamidrezam.github.io/" />
+  <meta property="og:image" content="https://mrhamidrezam.github.io/og-card.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hamidreza Moghaddam — Open-Source Directory" />
+  <meta name="twitter:description" content="Avanevis, ChatDock, PingGrid, SrcVault, RoozGrid, ParsFin and more." />
+  <meta name="twitter:image" content="https://mrhamidrezam.github.io/og-card.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/estedad@5/index.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./">
+        <img src="./icon.svg" alt="" width="24" height="24" class="brand-logo" />
+        <span dir="ltr">mrhamidrezam</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link hide-sm" href="https://hamidrezamoghaddam.ir" target="_blank" rel="noopener" data-i18n="navSite">وب‌سایت</a>
+        <a class="nav-link" href="https://github.com/mrhamidrezam" target="_blank" rel="noopener" dir="ltr">GitHub</a>
+        <button id="btnLang" type="button" class="ctrl-btn mono-label" aria-label="Switch language">EN</button>
+        <button id="btnTheme" type="button" class="icon-btn" aria-label="Toggle theme">
+          <svg id="iconMoon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="iconSun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <section class="hero">
+      <div class="kicker" dir="ltr">OPEN-SOURCE INDEX · PYTHON · PHP 8.4+ · WEB</div>
+      <h1 data-i18n="heroTitle">ابزارها، کتابخانه‌ها و استودیوهای متن‌باز</h1>
+      <p class="hero-sub" data-i18n="heroSub">
+        مجموعه پروژه‌های سبک، سریع و بدون وابستگی اضافی برای توسعه‌دهندگان ایرانی و جهانی — شامل ابزارهای کاملاً محلی در مرورگر، پکیج‌های PyPI و کتابخانه‌های PHP 8.4+.
+      </p>
+      <div class="stats-row" id="statsRow">
+        <div class="stat-pill"><strong id="statTotal">—</strong> <span data-i18n="statTotal">پروژه عمومی</span></div>
+        <div class="stat-pill"><strong id="statWeb">—</strong> <span data-i18n="statWeb">ابزار وب زنده</span></div>
+        <div class="stat-pill"><strong id="statPy">—</strong> <span data-i18n="statPy">پکیج Python / PyPI</span></div>
+        <div class="stat-pill"><strong id="statPhp">—</strong> <span data-i18n="statPhp">پکیج PHP 8.4+</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 data-i18n="featuredTitle">پروژه‌های منتخب</h2>
+        <span class="section-note" data-i18n="featuredNote">۶ ابزار پرکاربرد و پرچم‌دار</span>
+      </div>
+      <div id="featuredGrid" class="featured-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 data-i18n="allTitle">فهرست کامل</h2>
+        <span id="syncStatus" class="section-note"></span>
+      </div>
+
+      <div class="toolbar">
+        <div id="filterTabs" class="filter-tabs" role="tablist">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="fAll">همه</button>
+          <button type="button" class="filter-btn" data-filter="web" data-i18n="fWeb">وب / آنلاین</button>
+          <button type="button" class="filter-btn" data-filter="python" data-i18n="fPy">Python / PyPI</button>
+          <button type="button" class="filter-btn" data-filter="php" data-i18n="fPhp">PHP 8.4+</button>
+          <button type="button" class="filter-btn" data-filter="persian" data-i18n="fFa">فارسی / ایران</button>
+        </div>
+        <div class="search-box">
+          <svg class="search-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="repoSearch" type="search" class="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="جستجو در نام یا توضیحات..." autocomplete="off" />
+        </div>
+      </div>
+
+      <div id="repoGrid" class="repo-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-i18n="footerCopy">© 2026 حمیدرضا مقدم کوهی — خودکار از گیت‌هاب همگام‌سازی می‌شود</span>
+      <div class="footer-links" dir="ltr">
+        <a href="https://github.com/mrhamidrezam" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://hamidrezamoghaddam.ir" target="_blank" rel="noopener">hamidrezamoghaddam.ir</a>
+        <a href="mailto:h4midrezam@gmail.com">h4midrezam@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
